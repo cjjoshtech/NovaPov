@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Schematic of the Equiano cable route from Portugal to South Africa">
+<rect width="1280" height="720" fill="#0B1020"/>
+<text x="64" y="90" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="700">Equiano: Portugal to South Africa</text>
+<text x="64" y="132" fill="#A9B4D0" font-family="Arial,Helvetica,sans-serif" font-size="24">Schematic of the landing points. Not a map and not to scale.</text>
+<path d="M200 220 L200 660" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
+<g fill="#FDE68A"><circle cx="200" cy="220" r="18"/><circle cx="200" cy="320" r="18"/><circle cx="200" cy="420" r="18"/><circle cx="200" cy="500" r="18"/><circle cx="200" cy="600" r="18"/><circle cx="200" cy="660" r="18"/></g>
+<g font-family="Arial,Helvetica,sans-serif" fill="#FFFFFF" font-size="30">
+<text x="250" y="230" font-weight="700">Sesimbra, Portugal</text>
+<text x="250" y="330" font-weight="700">Lomé, Togo</text>
+<text x="250" y="430" font-weight="700">Lagos, Nigeria</text>
+<text x="250" y="510" font-weight="700">Ruperts, St Helena</text>
+<text x="250" y="610" font-weight="700">Swakopmund, Namibia</text>
+</g>
+<text x="250" y="670" fill="#FDE68A" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700">…and Melkbosstrand, South Africa</text>
+<g font-family="Arial,Helvetica,sans-serif" fill="#A9B4D0" font-size="22">
+<text x="780" y="260" fill="#FFFFFF" font-size="28" font-weight="700">Key facts</text>
+<text x="780" y="310">About 15,000 km long</text>
+<text x="780" y="350">144 Tbit/s design capacity</text>
+<text x="780" y="390">12 fibre pairs at 12 Tbit/s each</text>
+<text x="780" y="430">Owner: Google</text>
+<text x="780" y="470">WIOCC and Liquid Telecom each own a fibre pair</text>
+</g>
+</svg>

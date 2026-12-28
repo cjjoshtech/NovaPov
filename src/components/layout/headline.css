@@ -1,0 +1,33 @@
+/* Text sizes (set in Admin > Settings): headlines, story body text, image captions. */
+html[data-hl="normal"] { --hl: 1; --hlw: 600; }
+html[data-hl="large"] { --hl: 1.2; --hlw: 700; }
+html[data-hl="xlarge"] { --hl: 1.4; --hlw: 800; }
+
+html[data-body="normal"] { --bd: 1; }
+html[data-body="large"] { --bd: 1.2; }
+html[data-body="xlarge"] { --bd: 1.4; }
+
+html[data-cap="normal"] { --cp: 1; }
+html[data-cap="large"] { --cp: 1.25; }
+html[data-cap="xlarge"] { --cp: 1.5; }
+
+/* story body text */
+html[data-body] main .prose-np { zoom: var(--bd); }
+/* image captions */
+html[data-cap] main figcaption { zoom: var(--cp); line-height: 1.7; }
+
+/* block headlines */
+html[data-hl] main h1.text-balance,
+html[data-hl] main section[aria-label="Top stories"] h2,
+html[data-hl] main h2.group-hover\:underline {
+  zoom: var(--hl);
+  font-weight: var(--hlw);
+}
+/* headlines inside lists and cards */
+html[data-hl] main span.hover\:underline,
+html[data-hl] main span.group-hover\:underline,
+html[data-hl] main a.leading-snug {
+  font-size: calc(1em * var(--hl));
+  font-weight: var(--hlw);
+  line-height: 1.3;
+}

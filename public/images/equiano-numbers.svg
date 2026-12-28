@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Equiano key numbers">
+<rect width="1280" height="720" fill="#0B1020"/>
+<text x="64" y="90" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="700">Equiano in numbers</text>
+<text x="64" y="132" fill="#A9B4D0" font-family="Arial,Helvetica,sans-serif" font-size="24">From Wikipedia and Google's announcement. Impact figures are forecasts.</text>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="64" y="190" width="540" height="200" rx="20" fill="#1E1B4B"/><text x="96" y="290" fill="#FFFFFF" font-size="80" font-weight="700">15,000 km</text><text x="96" y="340" fill="#A9B4D0" font-size="28">cable length</text>
+<rect x="676" y="190" width="540" height="200" rx="20" fill="#1E1B4B"/><text x="708" y="290" fill="#FFFFFF" font-size="80" font-weight="700">144 Tbit/s</text><text x="708" y="340" fill="#A9B4D0" font-size="28">design capacity</text>
+<rect x="64" y="430" width="540" height="200" rx="20" fill="#1E1B4B"/><text x="96" y="530" fill="#FFFFFF" font-size="80" font-weight="700">12 pairs</text><text x="96" y="580" fill="#A9B4D0" font-size="28">of fibre, 12 Tbit/s each</text>
+<rect x="676" y="430" width="540" height="200" rx="20" fill="#1E1B4B"/><text x="708" y="530" fill="#FFFFFF" font-size="80" font-weight="700">up to 20x</text><text x="708" y="580" fill="#A9B4D0" font-size="28">more capacity than prior cables (Google)</text>
+</g>
+</svg>

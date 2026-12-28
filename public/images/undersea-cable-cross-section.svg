@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Simplified cross-section of an undersea fibre-optic cable">
+<rect width="1280" height="720" fill="#0B1020"/>
+<text x="64" y="90" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="700">Inside an undersea cable</text>
+<text x="64" y="132" fill="#A9B4D0" font-family="Arial,Helvetica,sans-serif" font-size="24">Simplified cross-section. Layers vary by cable.</text>
+<circle cx="360" cy="420" r="230" fill="#3B4466"/>
+<circle cx="360" cy="420" r="196" fill="#7C8AB8"/>
+<circle cx="360" cy="420" r="150" fill="#4F46E5"/>
+<circle cx="360" cy="420" r="92" fill="#1E1B4B"/>
+<circle cx="360" cy="420" r="48" fill="#7C3AED"/>
+<g fill="#FDE68A"><circle cx="345" cy="410" r="7"/><circle cx="375" cy="410" r="7"/><circle cx="360" cy="436" r="7"/></g>
+<g font-family="Arial,Helvetica,sans-serif" fill="#FFFFFF" font-size="28">
+<line x1="560" y1="300" x2="700" y2="300" stroke="#A9B4D0" stroke-width="2"/><text x="716" y="310" font-weight="700">Outer plastic layers</text>
+<text x="716" y="344" fill="#A9B4D0" font-size="22">Protect the cable in the water</text>
+<line x1="520" y1="400" x2="700" y2="420" stroke="#A9B4D0" stroke-width="2"/><text x="716" y="430" font-weight="700">Steel wire armour</text>
+<text x="716" y="464" fill="#A9B4D0" font-size="22">Sometimes added, mostly near shore</text>
+<line x1="380" y1="436" x2="700" y2="540" stroke="#A9B4D0" stroke-width="2"/><text x="716" y="550" font-weight="700">Glass fibres</text>
+<text x="716" y="584" fill="#A9B4D0" font-size="22">About as thin as a human hair.</text>
+<text x="716" y="614" fill="#A9B4D0" font-size="22">Light pulses from lasers carry the data.</text>
+</g>
+<text x="64" y="684" fill="#7C8AB8" font-family="Arial,Helvetica,sans-serif" font-size="20">NovaPov illustration. Whole cable is about as wide as a garden hose.</text>
+</svg>

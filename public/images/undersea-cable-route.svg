@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Diagram of an undersea cable from shore to deep water">
+<rect width="1280" height="720" fill="#0B1020"/>
+<text x="64" y="90" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="700">From shore to the deep sea</text>
+<text x="64" y="132" fill="#A9B4D0" font-family="Arial,Helvetica,sans-serif" font-size="24">Not to scale.</text>
+<rect x="0" y="230" width="1280" height="490" fill="#12306B"/>
+<polygon points="0,420 300,470 520,560 760,600 1020,600 1280,560 1280,720 0,720" fill="#3B3F55"/>
+<polygon points="0,330 0,420 300,470 330,420 260,330" fill="#C9B27C"/>
+<polygon points="1100,420 1280,400 1280,560 1020,600" fill="#3B3F55"/>
+<path d="M60 392 L300 450 L330 470" stroke="#FDE68A" stroke-width="6" fill="none" stroke-dasharray="14 8"/>
+<path d="M330 470 L520 556 L760 596 L1020 596 L1280 556" stroke="#FDE68A" stroke-width="6" fill="none"/>
+<g transform="translate(380,226)"><path d="M0 0 L220 0 L190 50 L30 50 Z" fill="#E5E7EB"/><rect x="90" y="-40" width="60" height="40" fill="#9CA3AF"/></g>
+<line x1="470" y1="276" x2="470" y2="372" stroke="#E5E7EB" stroke-width="3"/>
+<path d="M452 372 q18 30 36 0" stroke="#E5E7EB" stroke-width="4" fill="none"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#FFFFFF" font-size="26">
+<text x="40" y="300" font-weight="700">Land</text>
+<text x="60" y="520" font-weight="700">Near shore</text><text x="60" y="552" fill="#C7D2FE" font-size="22">Extra armour, buried in the seabed</text>
+<text x="540" y="672" font-weight="700">Deep water</text>
+<text x="760" y="520" font-weight="700">Lies on the ocean floor</text>
+<text x="640" y="320" fill="#FCA5A5" font-weight="700">Anchors and fishing gear</text><text x="640" y="352" fill="#FCA5A5" font-size="22">cause about two-thirds of faults</text>
+</g>
+</svg>
