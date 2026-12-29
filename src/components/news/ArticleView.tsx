@@ -16,6 +16,7 @@ import { SaveOffline } from "@/components/news/SaveOffline";
 import { formatDate, timeAgo } from "@/lib/news/format";
 import { getApprovedComments, getRelatedArticles } from "@/lib/news/queries";
 import { getArticleEntities } from "@/lib/entities/queries";
+import { getBylineHandle } from "@/lib/creators/byline";
 import type { ArticleFull } from "@/lib/news/types";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -31,10 +32,11 @@ function Credit({ credit, url }: { credit?: string | null; url?: string | null }
 export async function ArticleView({ article, basePath }: { article: ArticleFull; basePath: "/news" | "/articles" | "/explainers" }) {
   const slug = article.slug;
   const path = `${basePath}/${slug}`;
-  const [related, entities, comments] = await Promise.all([
+  const [related, entities, comments, authorHandle] = await Promise.all([
     getRelatedArticles(article.id, null),
     getArticleEntities(article.id),
     article.comments_enabled ? getApprovedComments(article.id) : Promise.resolve([]),
+    article.author_name ? getBylineHandle(article.author_name) : Promise.resolve(null),
   ]);
   const abs = (u: string) => (/^https?:\/\//i.test(u) ? u : SITE_URL ? `${SITE_URL}${u}` : u);
 
@@ -45,7 +47,7 @@ export async function ArticleView({ article, basePath }: { article: ArticleFull;
     description: article.summary ?? undefined,
     datePublished: article.published_at,
     dateModified: article.updated_at,
-    author: article.author_name ? { "@type": "Person", name: article.author_name, jobTitle: article.author_role ?? undefined } : undefined,
+    author: article.author_name ? { "@type": "Person", name: article.author_name, jobTitle: article.author_role ?? undefined, url: authorHandle && SITE_URL ? `${SITE_URL}/creators/${authorHandle}` : undefined } : undefined,
     image: [article.cover_image_url, ...(Array.isArray(article.images) ? (article.images as { url?: string }[]).map((i) => i?.url) : [])].filter((u): u is string => typeof u === "string" && u.length > 0).slice(0, 6).map((u) => abs(u)),
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: SITE_URL ? { "@type": "ImageObject", url: `${SITE_URL}/icons/icon-192.png` } : undefined },
     mainEntityOfPage: SITE_URL ? `${SITE_URL}${path}` : undefined,
@@ -78,7 +80,12 @@ export async function ArticleView({ article, basePath }: { article: ArticleFull;
               <Image src={article.author_avatar_url} alt="" width={40} height={40} className="h-10 w-10 rounded-full border border-line object-cover" />
             ) : null}
             <p>
-              By <span className="font-medium text-fg">{article.author_name}</span>
+              By{" "}
+              {authorHandle ? (
+                <Link href={`/creators/${authorHandle}`} className="font-medium text-fg underline-offset-4 hover:underline">{article.author_name}</Link>
+              ) : (
+                <span className="font-medium text-fg">{article.author_name}</span>
+              )}
               {article.author_role ? ` · ${article.author_role}` : ""}
               {article.published_at ? ` · Published ${formatDate(article.published_at)}` : ""}
             </p>

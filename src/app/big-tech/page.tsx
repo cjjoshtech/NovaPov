@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleCard } from "@/components/news/ArticleCard";
-import { getBigTechCompanies } from "@/lib/news/queries";
+import { getBigTechCompanies, getCategories } from "@/lib/news/queries";
+import { categoryIdsFor } from "@/lib/news/categories";
 import { getStoriesIn } from "@/lib/member/queries";
 import { getCompanyTaggedStories } from "@/lib/entities/queries";
 
@@ -9,10 +10,19 @@ export const metadata: Metadata = { title: "Big Tech", description: "News about 
 export const revalidate = 60;
 
 export default async function BigTechPage() {
-  const companies = await getBigTechCompanies();
-  const [inCats, tagged] = await Promise.all([getStoriesIn(companies.map((c) => c.id), 30), getCompanyTaggedStories(30)]);
+  const [companies, categories] = await Promise.all([getBigTechCompanies(), getCategories()]);
+  const [inCats, tagged] = await Promise.all([getStoriesIn(companies.map((c) => c.id), 60), getCompanyTaggedStories(60)]);
+  // Big Tech shows technology stories only. A film, TV or gaming story that mentions Disney, Netflix or Sony
+  // stays in its own section: keep a story only when its main section sits under Technology.
+  const technology = categories.find((c) => c.slug === "technology" && !c.parent_id);
+  const techSlugs = technology ? new Set(categories.filter((c) => categoryIdsFor(categories, technology).includes(c.id)).map((c) => c.slug)) : null;
+  const isTech = (slug: string | undefined) => (techSlugs ? !!slug && techSlugs.has(slug) : true);
   const seen = new Set<string>();
-  const stories = [...inCats, ...tagged].filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true))).sort((a, b) => new Date(b.published_at ?? 0).getTime() - new Date(a.published_at ?? 0).getTime()).slice(0, 30);
+  const stories = [...inCats, ...tagged]
+    .filter((a) => isTech(a.category?.slug))
+    .filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true)))
+    .sort((a, b) => new Date(b.published_at ?? 0).getTime() - new Date(a.published_at ?? 0).getTime())
+    .slice(0, 30);
   return (
     <section className="container-np py-12 md:py-16">
       <h1 className="text-3xl font-semibold tracking-[-0.02em] text-fg md:text-4xl">Big Tech</h1>

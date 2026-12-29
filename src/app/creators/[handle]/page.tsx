@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { FollowButton } from "@/components/creators/FollowButton";
 import { formatDate } from "@/lib/news/format";
 import { SocialLinks } from "@/components/creators/SocialLinks";
+import { Pagination } from "@/components/news/Pagination";
+import { PAGE_SIZE } from "@/lib/news/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +33,7 @@ type Story = {
   category: { name: string } | { name: string }[] | null;
 };
 
-type Props = { params: Promise<{ handle: string }> };
+type Props = { params: Promise<{ handle: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 async function load(handle: string) {
   const supabase = await createClient();
@@ -47,8 +49,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${row.display_name ?? row.handle} (@${row.handle})`, description: row.bio ?? `Stories by ${row.display_name ?? row.handle} on NovaPov.` };
 }
 
-export default async function CreatorPage({ params }: Props) {
+export default async function CreatorPage({ params, searchParams }: Props) {
   const { handle } = await params;
+  const query = await searchParams;
+  const pageParam = Array.isArray(query.page) ? query.page[0] : query.page;
+  const page = Math.max(1, parseInt(pageParam ?? "1", 10) || 1);
+  const from = (page - 1) * PAGE_SIZE;
   const { supabase, row } = await load(handle);
   if (!row) notFound();
 
@@ -60,13 +66,15 @@ export default async function CreatorPage({ params }: Props) {
     const { data: f } = await supabase.from("creator_follows").select("creator_id").eq("follower_id", user.id).eq("creator_id", row.user_id).maybeSingle();
     following = Boolean(f);
   }
-  const { data: stories } = await supabase
+  // Every published story, a page at a time (the page used to stop at the newest 24 with no way to see older ones).
+  const { data: stories, count } = await supabase
     .from("articles")
-    .select("id, slug, title, summary, cover_image_url, published_at, category:categories!articles_category_id_fkey(name)")
+    .select("id, slug, title, summary, cover_image_url, published_at, category:categories!articles_category_id_fkey(name)", { count: "exact" })
     .eq("created_by", row.user_id)
     .eq("status", "published")
+    .lte("published_at", new Date().toISOString())
     .order("published_at", { ascending: false })
-    .limit(24);
+    .range(from, from + PAGE_SIZE - 1);
   const list = (stories ?? []) as unknown as Story[];
   const catName = (c: Story["category"]) => (Array.isArray(c) ? c[0]?.name : c?.name);
   const isMe = user?.id === row.user_id;
@@ -127,6 +135,7 @@ export default async function CreatorPage({ params }: Props) {
           ))}
         </ul>
       )}
+      <Pagination basePath={`/creators/${row.handle}`} page={page} total={count ?? list.length} />
     </section>
   );
 }

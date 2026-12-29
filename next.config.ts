@@ -40,7 +40,6 @@ const nextConfig: NextConfig = {
       // The bare domain goes to www so there is only one address.
       { source: "/get-started", destination: "/register", permanent: false },
       { source: "/signup", destination: "/register", permanent: true },
-      { source: "/signup", destination: "/register", permanent: false },
       // Bare domain keeps the full path and goes to www (301).
       { source: "/:path*", has: [{ type: "host", value: "novapov.com" }], destination: "https://www.novapov.com/:path*", permanent: true },
     ];
