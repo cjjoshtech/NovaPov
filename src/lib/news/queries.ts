@@ -368,19 +368,3 @@ export const getExplainerStories = unstable_cache(getExplainerStoriesFresh, ["np
 export const getExplainers = unstable_cache(getExplainersFresh, ["np-getExplainers"], { revalidate: 60 });
 export const getExplainer = unstable_cache(getExplainerFresh, ["np-getExplainer"], { revalidate: 60 });
 export const getWeeklyRecap = unstable_cache(getWeeklyRecapFresh, ["np-getWeeklyRecap"], { revalidate: 60 });
-
-// Public stories are the same for every visitor: keep each answer for a minute so pages load fast.
-export const getCategoryBySlug = unstable_cache(getCategoryBySlugFresh, ["np-getCategoryBySlug"], { revalidate: 60 });
-export const getPublishedArticles = unstable_cache(getPublishedArticlesFresh, ["np-getPublishedArticles"], { revalidate: 60 });
-export const getFrontPage = unstable_cache(getFrontPageFresh, ["np-getFrontPage"], { revalidate: 60 });
-export const getCategoryLead = unstable_cache(getCategoryLeadFresh, ["np-getCategoryLead"], { revalidate: 60 });
-export const getRelatedArticles = unstable_cache(getRelatedArticlesFresh, ["np-getRelatedArticles"], { revalidate: 60 });
-export const getMostRead = unstable_cache(getMostReadFresh, ["np-getMostRead"], { revalidate: 60 });
-export const getPublishedArticle = unstable_cache(getPublishedArticleFresh, ["np-getPublishedArticle"], { revalidate: 60 });
-export const getPublishedSlugs = unstable_cache(getPublishedSlugsFresh, ["np-getPublishedSlugs"], { revalidate: 60 });
-export const getDailyBrief = unstable_cache(getDailyBriefFresh, ["np-getDailyBrief"], { revalidate: 60 });
-export const getInSixty = unstable_cache(getInSixtyFresh, ["np-getInSixty"], { revalidate: 60 });
-export const getExplainerStories = unstable_cache(getExplainerStoriesFresh, ["np-getExplainerStories"], { revalidate: 60 });
-export const getExplainers = unstable_cache(getExplainersFresh, ["np-getExplainers"], { revalidate: 60 });
-export const getExplainer = unstable_cache(getExplainerFresh, ["np-getExplainer"], { revalidate: 60 });
-export const getWeeklyRecap = unstable_cache(getWeeklyRecapFresh, ["np-getWeeklyRecap"], { revalidate: 60 });

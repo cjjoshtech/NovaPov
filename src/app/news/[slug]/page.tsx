@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/news/ArticleView";
 import { getPublishedArticle, getPublishedSlugs } from "@/lib/news/queries";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -46,6 +46,7 @@ export default async function NewsStoryPage({ params }: Props) {
   const { slug } = await params;
   const article = await getPublishedArticle(slug);
   if (!article) notFound();
-  if (article.kind === "article") permanentRedirect(`/articles/${slug}`);
+  // Articles are switched off, and /articles/[slug] forwards here, so every story kind is shown at /news.
+  // (Sending "article" stories back to /articles made the two pages forward to each other forever.)
   return <ArticleView article={article} basePath="/news" />;
 }
